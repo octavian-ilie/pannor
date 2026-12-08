@@ -8,7 +8,6 @@ export default function BusinessHero() {
     <section className={styles.hero} aria-labelledby="business-title">
       <div className={styles.heroInner}>
         <div className={styles.heroCopy}>
-          <p className={styles.kicker}><span /> Pannor Business</p>
           <h1 id="business-title">Better connected.<br />Better together.</h1>
           <p>From your first employee to your next big idea. Keep your people, places and possibilities connected.</p>
           <ActionLink to="/business#solutions" arrow>Explore our solutions</ActionLink>

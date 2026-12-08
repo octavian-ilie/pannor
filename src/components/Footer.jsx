@@ -209,7 +209,7 @@ const CopyLink = styled.a`
   }
 `;
 
-function Footer() {
+function Footer({ navigation }) {
   return (
     <Background>
       <Container>
@@ -217,50 +217,57 @@ function Footer() {
           <PannorSymbol/>
         </LogoRow>
         <NavRow>
-          <NavColumn>
-            <NavTitle>
-              About Pannor
-            </NavTitle>
-            <NavLink to="/about/our-company">Our company</NavLink>
-            <NavLink to="https://www.pannorgroup.com" target="_blank" rel="noreferrer">Pannor Group</NavLink>
-            <NavLink to="/press">Press</NavLink>
-            <NavLink to="/about/jobs">Work with us</NavLink>
-            <NavLink to="/about/sustainability">Sustainability</NavLink>
-            <NavLink to="/wholesale">Wholesale</NavLink>
-          </NavColumn>
-          <NavColumn>
-            <NavTitle>
-              Online Shop
-            </NavTitle>
-            <NavLink to="/shop/smartphones/apple">Apple</NavLink>
-            <NavLink to="/shop/smartphones/samsung">Samsung</NavLink>
-            <NavLink to="/shop/smartphones/huawei">Huawei</NavLink>
-            <NavLink to="/shop/smartphones/lg">LG</NavLink>
-            <NavLink to="/shop/smartphones/alcatel">Alcatel</NavLink>
-            <NavLink to="/shop/smartphones/htc">HTC</NavLink>
-          </NavColumn>
-          <NavColumn>
-            <NavTitle>
-              Support
-            </NavTitle>
-            <NavLink to="/support/community">Pannor Community</NavLink>
-            <NavLink to="/support/settings">Smartphone settings</NavLink>
-            <NavLink to="/support/plans-and-services">Plans and services</NavLink>
-            <NavLink to="/support/pay-as-you-go">Pay as you go</NavLink>
-            <NavLink to="/support/roaming">Roaming</NavLink>
-            <NavLink to="/support/disabled">Plans for disabled</NavLink>
-          </NavColumn>
-          <NavColumn>
-            <NavTitle>
-              Legal Information
-            </NavTitle>
-            <NavLink to="/legal/contract">Your contract</NavLink>
-            <NavLink to="/legal/canceling">Canceling before term</NavLink>
-            <NavLink to="/legal/calling-112">112 Emergency call</NavLink>
-            <NavLink to="/legal/internet-quality">Internet quality</NavLink>
-            <NavLink to="/legal/phising">Phising</NavLink>
-            <NavLink to="/legal/interconnectivity">Interconnectivity</NavLink>
-          </NavColumn>
+          {navigation ? navigation.map(({ title, links }) => (
+            <NavColumn key={title}>
+              <NavTitle>{title}</NavTitle>
+              {links.map(({ label, to }) => <NavLink key={to} to={to}>{label}</NavLink>)}
+            </NavColumn>
+          )) : <>
+            <NavColumn>
+              <NavTitle>
+                About Pannor
+              </NavTitle>
+              <NavLink to="/about/our-company">Our company</NavLink>
+              <NavLink to="https://www.pannorgroup.com" target="_blank" rel="noreferrer">Pannor Group</NavLink>
+              <NavLink to="/press">Press</NavLink>
+              <NavLink to="/about/jobs">Work with us</NavLink>
+              <NavLink to="/about/sustainability">Sustainability</NavLink>
+              <NavLink to="/wholesale">Wholesale</NavLink>
+            </NavColumn>
+            <NavColumn>
+              <NavTitle>
+                Online Shop
+              </NavTitle>
+              <NavLink to="/shop/smartphones/apple">Apple</NavLink>
+              <NavLink to="/shop/smartphones/samsung">Samsung</NavLink>
+              <NavLink to="/shop/smartphones/huawei">Huawei</NavLink>
+              <NavLink to="/shop/smartphones/lg">LG</NavLink>
+              <NavLink to="/shop/smartphones/alcatel">Alcatel</NavLink>
+              <NavLink to="/shop/smartphones/htc">HTC</NavLink>
+            </NavColumn>
+            <NavColumn>
+              <NavTitle>
+                Support
+              </NavTitle>
+              <NavLink to="/support/community">Pannor Community</NavLink>
+              <NavLink to="/support/settings">Smartphone settings</NavLink>
+              <NavLink to="/support/plans-and-services">Plans and services</NavLink>
+              <NavLink to="/support/pay-as-you-go">Pay as you go</NavLink>
+              <NavLink to="/support/roaming">Roaming</NavLink>
+              <NavLink to="/support/disabled">Plans for disabled</NavLink>
+            </NavColumn>
+            <NavColumn>
+              <NavTitle>
+                Legal Information
+              </NavTitle>
+              <NavLink to="/legal/contract">Your contract</NavLink>
+              <NavLink to="/legal/canceling">Canceling before term</NavLink>
+              <NavLink to="/legal/calling-112">112 Emergency call</NavLink>
+              <NavLink to="/legal/internet-quality">Internet quality</NavLink>
+              <NavLink to="/legal/phising">Phising</NavLink>
+              <NavLink to="/legal/interconnectivity">Interconnectivity</NavLink>
+            </NavColumn>
+          </>}
         </NavRow>
         <MediaRow>
           <LogoText>
