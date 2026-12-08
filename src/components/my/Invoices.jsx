@@ -35,10 +35,15 @@ function Invoices(props) {
     setData({ loading: true });
     const apiUrl = `https://api.octavian.nl/pannor/invoices/${props.customerId}`;
     fetch(apiUrl)
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error("Demo data unavailable");
+        return res.json();
+      })
       .then((invoices) => {
+        if (!Array.isArray(invoices)) throw new Error("Invalid demo data");
         setData({ loading: false, invoices: invoices });
       })
+      .catch(() => setData({ loading: false, invoices: null, error: true }));
   }, [setData, props.customerId]);
 
   let totalToBePaid = 0;
@@ -67,6 +72,7 @@ function Invoices(props) {
 
   return (
     <Wrapper>
+      {data.error && <p role="status">Demo invoice data is currently unavailable.</p>}
       <SectionTitle>
         Invoices
       </SectionTitle>
