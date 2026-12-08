@@ -1,0 +1,9 @@
+.illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--illustration-ink, #343938);
+  --illustration-paper: #f7f5ef;
+  --illustration-shade: #deded8;
+  --illustration-accent: #fa7268;
+}

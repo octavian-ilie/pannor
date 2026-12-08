@@ -1,43 +1,38 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import defaultTitle from '../rules/defaultTitle';
-import styled from 'styled-components';
+import BusinessHero from '../components/business/BusinessHero';
+import BusinessSolutions from '../components/business/BusinessSolutions';
+import BusinessSegments from '../components/business/BusinessSegments';
+import BusinessBenefits from '../components/business/BusinessBenefits';
+import BusinessContact from '../components/business/BusinessContact';
+import BusinessFooter from '../components/business/BusinessFooter';
 
-const Background = styled.div`
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  justify-content: center;
-  background-color: #f5f5f5;
-`;
+export default function Business() {
+  const { hash, key } = useLocation();
 
-const Container = styled.div`
-  width: 1170px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-`;
-
-const Title = styled.div`
-  font-family: 'Octavian Regular', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  font-size: 2rem;
-  color: #222;
-  padding: 4rem 0;
-`;
-
-function Business(props) {
-  document.title = defaultTitle + 'Complete business services for small companies and corporate';
+  useEffect(() => {
+    document.title = defaultTitle + 'Business connectivity';
+    const frame = requestAnimationFrame(() => {
+      if (hash) {
+        document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hash, key]);
 
   return (
-    <Background>
-      <Container>
-        <Title>
-          Business landing page
-        </Title>
-      </Container>
-    </Background>
-  )
+    <>
+      <main>
+        <BusinessHero />
+        <BusinessSolutions />
+        <BusinessSegments />
+        <BusinessBenefits />
+        <BusinessContact />
+      </main>
+      <BusinessFooter />
+    </>
+  );
 }
-
-export default Business;
