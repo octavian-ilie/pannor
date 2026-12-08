@@ -38,7 +38,7 @@ const Title = styled.h1`
 
 function HomeSlider(props) {
   return (
-    <div className="container">
+    <div id="home-slider" className="container">
       <div className="slider">
 
         <div className="box1 box">

@@ -11,8 +11,10 @@ const HeaderContainer = styled.div`
   justify-content: center;
   transition: all 0.3s ease-in-out;
   border-bottom: 1px solid #dbdbdb;
-  position: relative;
-  z-index: 1;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: #fff;
 `;
 
 const PrivBusWrapper = styled.div`
