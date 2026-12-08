@@ -1,21 +1,40 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import symbol from '../../img/pannor-symbol_color.svg';
-import styles from './Business.module.css';
+import Footer from '../Footer';
+
+const navigation = [
+  {
+    title: 'Pannor Business',
+    links: [
+      { label: 'Business home', to: '/business' },
+      { label: 'Why Pannor', to: '/business#why-pannor' },
+      { label: 'Private', to: '/' },
+    ],
+  },
+  {
+    title: 'Solutions',
+    links: [
+      { label: 'Business mobile', to: '/business#mobile' },
+      { label: 'Business internet', to: '/business#internet' },
+      { label: 'Business telephony', to: '/business#telephony' },
+      { label: 'IoT & connectivity', to: '/business#iot' },
+    ],
+  },
+  {
+    title: 'Business types',
+    links: [
+      { label: 'Small business', to: '/business#small-business' },
+      { label: 'Enterprise', to: '/business#enterprise' },
+    ],
+  },
+  {
+    title: 'Support',
+    links: [
+      { label: 'Business support', to: '/business#business-support' },
+      { label: 'My Pannor', to: '/signin' },
+    ],
+  },
+];
 
 export default function BusinessFooter() {
-  return (
-    <footer className={styles.footer}>
-      <div className={styles.footerInner}>
-        <Link to="/business" aria-label="Pannor Business home"><img src={symbol} alt="" width="38" height="38" /></Link>
-        <nav aria-label="Business footer">
-          <Link to="/business#solutions">Solutions</Link>
-          <Link to="/business#business-types">Business types</Link>
-          <Link to="/business#business-support">Support</Link>
-          <Link to="/">Private</Link>
-        </nav>
-        <p>Pannor is a demonstration website.</p>
-      </div>
-    </footer>
-  );
+  return <Footer navigation={navigation} />;
 }

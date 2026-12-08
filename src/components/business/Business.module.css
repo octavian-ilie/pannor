@@ -1,5 +1,5 @@
 .hero {
-  background: #202322;
+  background: #181a20;
   color: #fff;
 }
 .heroInner {
@@ -13,27 +13,12 @@
   align-self: center;
   padding: 76px 34px 76px max(24px, calc((100vw - 1170px) / 2));
 }
-.kicker {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: .78rem;
-  font-weight: 600;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  margin: 0 0 22px;
-}
-.kicker span {
-  width: 22px;
-  height: 2px;
-  background: var(--pannor);
-}
 .heroCopy h1 {
   font: 400 clamp(2.6rem, 4.25vw, 4.35rem)/1.05 var(--pannor-medium);
   letter-spacing: -.035em;
   margin: 0;
 }
-.heroCopy > p:not(.kicker) {
+.heroCopy > p {
   color: #d5d6d3;
   font-size: 1.08rem;
   line-height: 1.65;
@@ -52,70 +37,64 @@
   object-fit: cover;
   object-position: 62% center;
 }
-.textLink:focus-visible, .footer a:focus-visible {
+.textLink:focus-visible {
   outline: 2px solid var(--pannor);
   outline-offset: 4px;
 }
-.solutions { color: #252827; background: #fff; }
+.solutions { color: #f5f5f6; background: #171922; }
 .solutionGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid #dddeda;
-  border-bottom: 1px solid #dddeda;
+  gap: 18px;
 }
 .solution {
-  padding: 20px 22px 28px;
+  background: #20222d;
+  padding: 0 0 24px;
   scroll-margin-top: 132px;
+  overflow: hidden;
 }
-.solution + .solution { border-left: 1px solid #dddeda; }
-.solution svg { max-width: 230px; margin: 0 auto 6px; }
+.solution img { width: 100%; }
 .solution h3, .segment h3, .benefitGrid h3 {
   font: 400 1.5rem/1.2 var(--pannor-medium);
   letter-spacing: -.015em;
   margin: 0 0 12px;
 }
-.solution p, .segmentCopy > p:not(.segmentLabel), .benefitGrid p {
-  color: #565e5b;
+.solution h3 { margin: 20px 20px 10px; }
+.solution p, .segmentCopy > p, .benefitGrid p {
   font-size: .94rem;
   line-height: 1.65;
   margin: 0;
 }
-.segments { background: #f3f2ee; color: #252827; }
+.solution p { margin: 0 20px; color: #c5c6cd; }
+.segments { background: #20222b; color: #f5f5f6; }
 .segmentGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  gap: 24px;
 }
-.segment { background: #fff; display: flex; flex-direction: column; }
-.segmentArt {
-  background: #e9e8e2;
-  padding: 8px 24px;
+.segment {
+  background: #171922;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  scroll-margin-top: 132px;
 }
-.segmentArt svg { max-width: 330px; }
+.segmentArt { overflow: hidden; }
+.segmentArt img { width: 100%; }
 .segmentCopy { padding: 28px 30px 34px; }
-.segmentLabel {
-  font-size: .75rem;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: #865047;
-  margin: 0 0 13px;
-}
+.segmentCopy > p { color: #c5c6cd; max-width: 440px; }
 .segment h3 { font-size: clamp(1.55rem, 2.4vw, 2rem); }
 .textLink {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #292c2b;
+  color: #fff;
   font-size: .92rem;
   font-weight: 600;
   text-decoration: none;
   padding: 6px 0;
   margin-top: 20px;
 }
-.textLink span { color: #aa463c; }
+.textLink span { color: var(--pannor); }
 .textLink:hover { text-decoration: underline; }
 .benefits { background: #fff; color: #252827; }
 .benefitGrid {
@@ -123,60 +102,39 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px;
 }
-.benefitGrid article { border-top: 1px solid #d7d8d2; padding-top: 21px; }
-.benefitGrid article > span {
-  color: #a14940;
-  font-size: .82rem;
-  display: block;
-  margin-bottom: 22px;
-  font-weight: 600;
-}
-.contact { background: #282c2a; color: #fff; }
+.benefitGrid p { color: #565e5b; }
+.contact { background: #181a20; color: #fff; }
 .contactInner { display: flex; align-items: center; justify-content: space-between; gap: 36px; }
 .contactInner h2 {
   font: 400 clamp(2rem, 4vw, 3.1rem)/1.15 var(--pannor-medium);
   margin: 0;
   letter-spacing: -.025em;
 }
-.contactInner p:not(.kicker) { color: #d5d6d3; line-height: 1.6; margin: 14px 0 0; }
+.contactInner p { color: #d5d6d3; line-height: 1.6; margin: 14px 0 0; }
 .contactActions { display: flex; flex-wrap: wrap; gap: 12px; }
-.footer { background: #f3f2ee; padding: 24px; color: #565e5b; }
-.footerInner {
-  max-width: 1170px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-.footerInner img { display: block; }
-.footer nav { display: flex; flex-wrap: wrap; gap: 12px 22px; }
-.footer a { color: #333b38; font-size: .9rem; text-decoration: none; }
-.footer a:hover { text-decoration: underline; }
-.footer p { margin: 0 0 0 auto; font-size: .8rem; }
 @media (min-width: 1510px) {
   .heroCopy { padding-left: 170px; }
 }
 @media (max-width: 1024px) {
-  .solution { scroll-margin-top: 66px; }
+  .solution, .segment { scroll-margin-top: 66px; }
   .heroInner { min-height: 440px; }
   .heroCopy { padding: 50px 24px; }
   .solutionGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .solution:nth-child(3) { border-left: 0; }
-  .solution:nth-child(n+3) { border-top: 1px solid #dddeda; }
   .contactInner { align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 680px) {
   .heroInner { grid-template-columns: 1fr; min-height: 0; }
   .heroCopy { padding: 44px 20px 36px; }
   .heroCopy h1 { font-size: clamp(2.35rem, 9vw, 3.5rem); }
-  .heroCopy > p:not(.kicker) { font-size: 1rem; margin: 18px 0 24px; }
+  .heroCopy > p { font-size: 1rem; margin: 18px 0 24px; }
   .heroMedia { min-height: 0; aspect-ratio: 16 / 10; }
-  .segmentGrid, .benefitGrid { grid-template-columns: 1fr; gap: 18px; }
+  .segmentGrid, .benefitGrid { grid-template-columns: 1fr; gap: 24px; }
   .segmentCopy { padding: 23px 22px 26px; }
-  .solution { padding: 12px 12px 20px; }
-  .solution h3 { font-size: 1.2rem; }
-  .solution p { font-size: .86rem; }
-  .footerInner { gap: 15px; }
-  .footer p { margin-left: 0; width: 100%; }
+  .solutionGrid { gap: 12px; }
+  .solution { padding-bottom: 20px; }
+  .solution h3 { font-size: 1.2rem; margin: 14px 12px 8px; }
+  .solution p { font-size: .86rem; margin-inline: 12px; }
+}
+@media (max-width: 360px) {
+  .solutionGrid { grid-template-columns: 1fr; }
 }

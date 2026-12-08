@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 625 384 375" width="384" height="375">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#12141c"/><stop offset="1" stop-color="#151720"/></linearGradient>
+    <radialGradient id="disc" cx=".08" cy=".17" r=".85"><stop stop-color="#a65b57"/><stop offset=".45" stop-color="#544049"/><stop offset="1" stop-color="#191c26"/></radialGradient>
+    <linearGradient id="frame" x2="1" y2=".45"><stop stop-color="#e2dce1"/><stop offset=".11" stop-color="#96919b"/><stop offset=".4" stop-color="#2e3039"/><stop offset=".86" stop-color="#6b6872"/><stop offset="1" stop-color="#151720"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#383842"/><stop offset=".47" stop-color="#191b26"/><stop offset="1" stop-color="#171822"/></linearGradient>
+    <linearGradient id="wallpaper" x1=".08" y1="0" x2=".75" y2="1"><stop stop-color="#ec8a75"/><stop offset=".42" stop-color="#a6534b"/><stop offset="1" stop-color="#302c37"/></linearGradient>
+    <linearGradient id="wallpaper2" x1=".78" y1=".05" x2=".2" y2=".85"><stop stop-color="#f6987d"/><stop offset=".4" stop-color="#8c4c48"/><stop offset="1" stop-color="#292936"/></linearGradient>
+    <linearGradient id="sim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5f5d66"/><stop offset=".45" stop-color="#32343f"/><stop offset="1" stop-color="#262833"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe2c2"/><stop offset=".45" stop-color="#d7b296"/><stop offset="1" stop-color="#a67d65"/></linearGradient>
+    <radialGradient id="ground"><stop stop-color="#52404b" stop-opacity=".5"/><stop offset="1" stop-color="#151720" stop-opacity="0"/></radialGradient>
+    <clipPath id="screenclip"><path d="M181 667L258 676Q275 678 275 697V912Q275 928 259 930H183Q166 930 166 914V690Q166 672 181 667Z"/></clipPath>
+  </defs>
+  <path fill="url(#bg)" d="M0 625h384v375H0z"/>
+  <circle cx="170" cy="797" r="99" fill="url(#disc)"/>
+  <ellipse cx="218" cy="936" rx="154" ry="18" fill="url(#ground)"/>
+  <path d="M179 662Q151 663 151 691V910Q151 935 178 935H255Q279 935 279 909V697Q279 677 260 674Z" fill="url(#frame)" stroke="#5d5a65" stroke-width=".9"/>
+  <path d="M183 664L259 675Q278 677 278 697V910Q278 934 256 934H181Q162 934 162 913V689Q162 667 183 664Z" fill="#161821" stroke="#b5b1ba" stroke-width="1.2"/>
+  <g clip-path="url(#screenclip)">
+    <path fill="url(#screen)" d="M164 666h113v266H164z"/>
+    <path d="M166 776C208 796 240 836 277 807V905H166Z" fill="url(#wallpaper)"/>
+    <path d="M166 885C204 860 236 830 277 820V934H166Z" fill="url(#wallpaper2)"/>
+    <path d="M167 665L247 675L208 810L167 780Z" fill="#b9b3c0" opacity=".075"/>
+  </g>
+  <path d="M207 676L238 680" stroke="#9f9ca6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M152 692V911Q152 930 174 934" fill="none" stroke="#d3cbd2" stroke-opacity=".55" stroke-width="1.7"/>
+  <path d="M249 855L273 833H316Q329 833 329 846V922Q329 935 316 935H263Q249 935 249 921Z" fill="url(#sim)" stroke="#8e8a94" stroke-width="1.1"/>
+  <rect x="264.5" y="864.5" width="51" height="55" rx="8.5" fill="url(#gold)" stroke="#221d20" stroke-width=".8"/>
+  <path d="M281 865V878Q281 883 285 883H293Q297 883 297 878V865M281 920V909Q281 903 285 903H293Q297 903 297 909V920M265 883H281M265 893H280M265 903H283M297 883H315M298 903H315" stroke="#75584e" stroke-width=".9" fill="none"/>
+  <path d="M75 935H354" stroke="#49434d" stroke-opacity=".4"/>
+</svg>
