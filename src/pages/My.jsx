@@ -42,10 +42,15 @@ function Overview(props) {
     setAppState({ loading: true });
     const apiUrl = `https://api.octavian.nl/pannor/customers/${customerId}`;
     fetch(apiUrl)
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error("Demo data unavailable");
+        return res.json();
+      })
       .then((customer) => {
+        if (!Array.isArray(customer)) throw new Error("Invalid demo data");
         setAppState({ loading: false, customer: customer });
       })
+      .catch(() => setAppState({ loading: false, customer: null, error: true }));
   }, [setAppState, props.customerId]);
 
   let currentNo = '';
@@ -53,7 +58,7 @@ function Overview(props) {
   let lastName = '';
   let billingCycle;
 
-  if(appState.customer) {
+  if(appState.customer?.length) {
     firstName = appState.customer[0].first_name;
     lastName = appState.customer[0].last_name;
     currentNo = `0${appState.customer[0].mobile_number}`;
@@ -94,6 +99,7 @@ function Overview(props) {
           <SettingsLink/>
         </Navigation>
         <Content>
+              {appState.error && <p role="status">Demo customer data is currently unavailable.</p>}
               <PrivateRoute
                 exact
                 path="/my"

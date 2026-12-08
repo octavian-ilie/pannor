@@ -72,10 +72,15 @@ function Resources(props) {
     setAppState({ loading: true });
     const apiUrl = `https://api.octavian.nl/pannor/resources/${props.customerId}`;
     fetch(apiUrl)
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error("Demo data unavailable");
+        return res.json();
+      })
       .then((resources) => {
+        if (!Array.isArray(resources)) throw new Error("Invalid demo data");
         setAppState({ loading: false, resources: resources });
       })
+      .catch(() => setAppState({ loading: false, resources: null, error: true }));
   }, [setAppState, props.customerId]);
 
   let minuteAllowances = [];
@@ -104,6 +109,7 @@ function Resources(props) {
 
   return (
     <Wrapper>
+      {appState.error && <p role="status">Demo resource data is currently unavailable.</p>}
       <SectionTitle>
         Resources and consumption
       </SectionTitle>
