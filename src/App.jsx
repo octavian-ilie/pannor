@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import styled from 'styled-components';
 import PrivateRoute from './PrivateRoute';
 import Header from './components/Header';
@@ -26,21 +26,14 @@ function App(props) {
           <Router>
             <Header/>
             <Container>
-              <Switch>
-                <Route exact path="/" component={Home} />
-                <Route exact path="/signin"
-                  render={(props) => (
-                    <Login {...props} signedin={signedin} />
-                  )}
-                />
-                <Route path="/signup" component={Signup} />
-                <Route path="/business" component={Business} />
-                <PrivateRoute path="/my" component={Overview} />
-                <PrivateRoute path="/my/plan" component={Overview} />
-                <Route path="*">
-                  <NotFound/>
-                </Route>
-              </Switch>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/signin" element={<Login signedin={signedin} />} />
+                <Route path="/signup/*" element={<Signup />} />
+                <Route path="/business/*" element={<Business />} />
+                <Route path="/my/*" element={<PrivateRoute><Overview /></PrivateRoute>} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
             </Container>
           </Router>
         )}

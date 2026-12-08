@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, Redirect } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import defaultTitle from '../rules/defaultTitle';
 import styled from 'styled-components';
 import { Card, Form, Title, Text, Input, Button } from '../components/AuthForms';
@@ -40,7 +40,7 @@ const SignUpLink = styled(Link)`
 function Login(props) {
   if (props.signedin === true) {
     return (
-      <Redirect to="/my"/>
+      <Navigate to="/my" replace/>
       )
     }
     

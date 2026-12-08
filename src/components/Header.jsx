@@ -33,13 +33,13 @@ function Header() {
   return (
     <HeaderContainer ref={node}>
       <PrivBusWrapper>
-        <PrivBusLink exact to="/" onClick={closeMobileMenu}>Private</PrivBusLink>
-        <PrivBusLink exact to="/business" onClick={closeMobileMenu}>Business</PrivBusLink>
+        <PrivBusLink end to="/" onClick={closeMobileMenu}>Private</PrivBusLink>
+        <PrivBusLink end to="/business" onClick={closeMobileMenu}>Business</PrivBusLink>
       </PrivBusWrapper>
       <HeaderWrapper>
         <NavContainer>
           <NavLink to="/shop" onClick={closeMobileMenu}>Shop</NavLink>
-          <TriggerLink open={open} setOpen={setOpen} onClick={() => setOpen(!open)}>Mobile</TriggerLink>
+          <TriggerLink $open={open} onClick={() => setOpen(!open)}>Mobile</TriggerLink>
           <NavLink to="/landline" onClick={closeMobileMenu}>Internet & TV</NavLink>
           <NavLink to="/support" onClick={closeMobileMenu}>Support</NavLink>
           <div id="menu-toggle">
@@ -61,7 +61,7 @@ function Header() {
           </HeaderIconLink>
         </IconsContainer>
       </HeaderWrapper>
-      <HeaderMobileMenu open={open} setOpen={setOpen} />
+      <HeaderMobileMenu open={open} />
     </HeaderContainer>
   )
 }
