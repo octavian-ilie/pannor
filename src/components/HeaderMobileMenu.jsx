@@ -11,7 +11,7 @@ const Container = styled.div`
   background-color: #fff;
   display: flex;
 
-  ${({ open }) => open 
+  ${({ $open }) => $open
     ? `max-height: ${contentHeight ? `${contentHeight}px` : `auto`}; transition: max-height 0.3s ease;` 
     : `max-height: 0; transition: max-height 0.2s cubic-bezier(1, 1, 1, 1);`
   };
@@ -62,7 +62,7 @@ function HeaderMobileMenu({ open }) {
   contentHeight = continut.scrollHeight;
 
   return (
-    <Container open={open} ref={setContinut}>
+    <Container $open={open} ref={setContinut}>
       <Wrapper>
         <MenuBox>
           <MenuTitle>

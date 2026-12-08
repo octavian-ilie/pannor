@@ -29,7 +29,7 @@ const OverviewIcon = ({ className }) => (
 
 function OverviewLink() {
   return (
-    <Go exact to="/my">
+    <Go end to="/my">
       <OverviewIcon/> Overview
     </Go>
   )

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import defaultTitle from '../rules/defaultTitle';
-import PrivateRoute from '../PrivateRoute';
+import { Routes, Route } from 'react-router-dom';
 
 import { 
   Background, 
@@ -100,24 +100,12 @@ function Overview(props) {
         </Navigation>
         <Content>
               {appState.error && <p role="status">Demo customer data is currently unavailable.</p>}
-              <PrivateRoute
-                exact
-                path="/my"
-                component={Summary}
-                userTotalDue={userTotalDue}
-                customerId={customerId}
-              />
-              <PrivateRoute
-                path="/my/resources"
-                component={Resources}
-                customerId={customerId}
-                billingCycle={billingCycle}
-              />
-              <PrivateRoute
-                path="/my/invoices"
-                component={Invoices}
-                customerId={customerId}
-              />
+              <Routes>
+                <Route index element={<Summary customerId={customerId} userTotalDue={userTotalDue} />} />
+                <Route path="resources/*" element={<Resources customerId={customerId} billingCycle={billingCycle} />} />
+                <Route path="invoices/*" element={<Invoices customerId={customerId} />} />
+                <Route path="*" element={null} />
+              </Routes>
         </Content>
       </AppContainer>
       <Footer/>
