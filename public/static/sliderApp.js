@@ -1,8 +1,10 @@
 (function() {
-    // Slider(all Slides in a container)
-    const slider = document.querySelector(".slider")
+    const root = document.getElementById("home-slider")
+    if (!root || root.dataset.initialized) return
+    root.dataset.initialized = "true"
+    const slider = root.querySelector(".slider")
     // All trails 
-    const trail = document.querySelector(".trail").querySelectorAll("div")
+    const trail = root.querySelector(".trail").querySelectorAll("div")
     
     // Transform value
     let value = 0
@@ -13,6 +15,11 @@
     
     // Function to slide forward
     const slide = (condition) => {
+        if (!root.isConnected) {
+            clearInterval(start)
+            tl.kill()
+            return
+        }
         // CLear interval
         clearInterval(start)
         // update value and trailValue
@@ -54,11 +61,11 @@
     }
     
     const tl = gsap.timeline({defaults: {duration: 0.6, ease: "power2.inOut"}})
-    tl.from(".bg", {x: "-100%", opacity: 0})
-      .from("p", {opacity: 0}, "-=0.3")
+    tl.from(slider.querySelectorAll(".bg"), {x: "-100%", opacity: 0})
+      .from(slider.querySelectorAll("p"), {opacity: 0}, "-=0.3")
     //   .from("img", {opacity: 0, y: "30px"}, "-=0.3")
-      .from("h1", {opacity: 0, y: "30px"}, "-=0.3")
-      .from("button", {opacity: 0, y: "-80px"}, "-=0.8")
+      .from(slider.querySelectorAll("h1"), {opacity: 0, y: "30px"}, "-=0.3")
+      .from(slider.querySelectorAll("button"), {opacity: 0, y: "-80px"}, "-=0.8")
     
     // function to restart animation
     const animate = () => tl.restart()
@@ -82,7 +89,7 @@
     let start = setInterval(() => slide("increase"), interval)
     
     // Next  and  Previous button function (SVG icon with different classes)
-    document.querySelectorAll("svg").forEach(cur => {
+    root.querySelectorAll("svg.prev, svg.next").forEach(cur => {
         // Assign function based on the class Name("next" and "prev")
         cur.addEventListener("click", () => cur.classList.contains("next") ? slide("increase") : slide("decrease"))
     })
