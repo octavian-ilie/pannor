@@ -15,3 +15,7 @@ Authentication is simulated; this is not a real customer account system.
 ## Project structure
 
 Pages compose sections and shared components rather than owning their markup and styling. Keep page-specific sections in a folder named for the page, shared layout and controls in `src/components/reusable`, and illustrations in `src/components/illustrations`. Keep static images with related assets in `src/img`. Prefer scoped CSS modules for new components, and reuse the existing typography and brand colors. Add abstractions when there is a clear shared purpose; avoid duplicating UI or introducing dependencies for simple presentation.
+
+## Visual direction
+
+Use typography, composition, photography and whitespace for hierarchy. Avoid decorative eyebrows, short lines before headings, gratuitous badges and generic interface illustrations. Use the editorial SVG collection for large visual placements; keep functional icons distinct. The dark illustrations have an intentional background and should be placed on a matching dark surface.
