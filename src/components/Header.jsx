@@ -22,6 +22,7 @@ import { MyPannor } from './MyPannor';
 import { SearchIcon } from './SearchIcon';
 
 import MobileNavigation from './MobileNavigation';
+import { businessLinks } from './business/businessNavigation';
 import { device } from '../rules/device';
 import './MobileMenu.css';
 
@@ -31,6 +32,7 @@ function Header() {
   const node = useRef();
   const toggle = useRef();
   const location = useLocation();
+  const isBusiness = location.pathname === '/business' || location.pathname.startsWith('/business/');
   useOnClickOutside(node, () => setOpen(false));
 
   const closeMobileMenu = () => {
@@ -81,10 +83,14 @@ function Header() {
       </PrivBusWrapper>
       <HeaderWrapper className="header-bar">
         <NavContainer>
-          <NavLink to="/shop" onClick={closeMobileMenu}>Shop</NavLink>
-          <TriggerLink $open={open} onClick={() => setOpen(!open)}>Mobile</TriggerLink>
-          <NavLink to="/landline" onClick={closeMobileMenu}>Internet & TV</NavLink>
-          <NavLink to="/support" onClick={closeMobileMenu}>Support</NavLink>
+          {isBusiness ? businessLinks.map(([label, path]) => (
+            <NavLink key={path} to={path} onClick={closeMobileMenu}>{label}</NavLink>
+          )) : <>
+            <NavLink to="/shop" onClick={closeMobileMenu}>Shop</NavLink>
+            <TriggerLink $open={open} onClick={() => setOpen(!open)}>Mobile</TriggerLink>
+            <NavLink to="/landline" onClick={closeMobileMenu}>Internet & TV</NavLink>
+            <NavLink to="/support" onClick={closeMobileMenu}>Support</NavLink>
+          </>}
           <button
             type="button"
             className="menu-toggle"
@@ -98,22 +104,22 @@ function Header() {
           </button>
         </NavContainer>
         <LogoContainer>
-          <Link to="/" onClick={closeMobileMenu}>
+          <Link to={isBusiness ? "/business" : "/"} onClick={closeMobileMenu}>
             <BrandLogo src={logo} alt="Pannor"/>
           </Link>
         </LogoContainer>
         <IconsContainer>
-          <HeaderIconLink to="/search" onClick={closeMobileMenu}>
+          {!isBusiness && <HeaderIconLink to="/search" onClick={closeMobileMenu}>
             <SearchIcon/>
-          </HeaderIconLink>
-          <HeaderIconLink to="/signin" onClick={closeMobileMenu}>
+          </HeaderIconLink>}
+          <HeaderIconLink to="/signin" aria-label="My Pannor" onClick={closeMobileMenu}>
             <MyPannor/>
           </HeaderIconLink>
         </IconsContainer>
       </HeaderWrapper>
-      <HeaderMobileMenu open={open} />
+      {!isBusiness && <HeaderMobileMenu open={open} />}
       {mobileOpen && <div className="mobile-menu-backdrop" aria-hidden="true" onClick={closeMobileMenu} />}
-      <MobileNavigation open={mobileOpen} onNavigate={closeMobileMenu} />
+      <MobileNavigation open={mobileOpen} onNavigate={closeMobileMenu} isBusiness={isBusiness} />
     </HeaderContainer>
   )
 }
