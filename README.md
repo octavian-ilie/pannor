@@ -18,4 +18,4 @@ Pages compose sections and shared components rather than owning their markup and
 
 ## Visual direction
 
-Use typography, composition, photography and whitespace for hierarchy. Avoid decorative eyebrows, short lines before headings, gratuitous badges and generic interface illustrations. Use the editorial SVG collection for large visual placements; keep functional icons distinct. The dark illustrations have an intentional background and should be placed on a matching dark surface.
+Use typography, composition, photography and whitespace for hierarchy. Avoid decorative eyebrows, short lines before headings, gratuitous badges and generic interface illustrations. Use the editorial illustration collection for large visual placements; keep functional icons distinct. The editorial artwork uses optimized WebP images to preserve its shading and detail. The dark illustrations have an intentional background and should be placed on a matching dark surface.
